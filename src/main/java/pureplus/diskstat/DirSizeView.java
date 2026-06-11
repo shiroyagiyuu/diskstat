@@ -1,6 +1,7 @@
 package pureplus.diskstat;
 
-import javax.swing.*;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Rectangle;
@@ -80,7 +81,23 @@ public class DirSizeView extends JComponent
 				g.fillRect(0, curr_y, bounds.width, h);
 
 				g.setColor(Color.black);
-				g.drawString(cinfo[i].getName()+" size:"+cinfo[i].getSize(searcher), 10, curr_y+20);
+				if (h > 20) {
+					int  str_y;
+					str_y = curr_y+18;
+
+					String  fsizestr;
+					double  fsize = cinfo[i].getSize(searcher);
+					if (fsize>1024*1024*1024) {
+						fsizestr = String.format("%.4f GiB", fsize/1024/1024/1024);
+					} else if (fsize>1024*1024) {
+						fsizestr = String.format("%.4f MiB", fsize/1024/1024);
+					} else if (fsize>1024) {
+						fsizestr = String.format("%.4f KiB", fsize/1024);
+					} else {
+						fsizestr = String.format("%.0f B", fsize);
+					}
+					g.drawString(cinfo[i].getName()+" size: "+fsizestr, 10, str_y);
+				}
 
 				curr_y += h;
 			}
