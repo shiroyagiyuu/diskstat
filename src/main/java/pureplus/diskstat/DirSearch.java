@@ -49,12 +49,14 @@ public class DirSearch
 					que.remove(finfo);
 					FileInfo[] ichild = finfo.getChildren();
 					int  sz = 0;
-					for (FileInfo info : ichild) {
-						sz += info.getSize(DirSearch.this);
+					if (ichild!=null) {
+						for (FileInfo info : ichild) {
+							sz += info.getSize(DirSearch.this);
+						}
+						//System.out.println("update: "+finfo.getName() + " size= "+sz);
+						if (finfo!=null) finfo.addSize(sz);
+						if (view!=null)  view.updateFileInfo();
 					}
-					//System.out.println("update: "+finfo.getName() + " size= "+sz);
-					if (finfo!=null) finfo.addSize(sz);
-					if (view!=null)  view.updateFileInfo();
 				}
 			}
 		}

@@ -1,7 +1,6 @@
 package pureplus.diskstat;
 
 import java.io.File;
-import java.io.IOException;
 
 public class FileInfo
 {
@@ -16,23 +15,25 @@ public class FileInfo
 
 	public long getSize(DirSearch ser) {
 		if (size<0) {
-			this.size = calcSize(path, ser);
+			calcSize(path, ser);
 		}
 		//System.out.println(getName() + ": " + this.size);
 		return this.size;
 	}
 
-	public long calcSize(File path, DirSearch  searcher) {
+	public void calcSize(File path, DirSearch searcher) {
 		if (path.isFile()) {
-			return path.length();
+			this.size = path.length();
 		} else if (path.isDirectory()) {
+			this.size = 0;
 			searcher.addDir(this);
+		} else {
+			this.size = 0;
 		}
-		return 0;
 	}
 
 	public void setSize(long sz) {
-		this.size = size;
+		this.size = sz;
 	}
 
 	public void addSize(long sz) {
@@ -48,11 +49,13 @@ public class FileInfo
 		if (path.isDirectory()) {
 			if (this.children == null) {
 				File[] fchild = path.listFiles();
-				this.children = new FileInfo[fchild.length];
-				for (int i=0; i<fchild.length; i++) {
-					FileInfo  ich = new FileInfo(fchild[i]);
-					this.children[i] = ich;
-					ich.setParent(this);
+				if (fchild!=null) {
+					this.children = new FileInfo[fchild.length];
+					for (int i=0; i<fchild.length; i++) {
+						FileInfo  ich = new FileInfo(fchild[i]);
+						this.children[i] = ich;
+						ich.setParent(this);
+					}
 				}
 			}
 			return this.children;
